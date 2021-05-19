@@ -7,3 +7,18 @@ https://github.com/ansible/ansible/blob/devel/examples/scripts/ConfigureRemoting
 # https://github.com/ansible/ansible/issues/42978
 $token_path = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"
 $token_prop_name = "LocalAccountTokenFilterPolicy"
+
+https://adamtheautomator.com/ansible-windows/
+https://adamtheautomator.com/ansible-winrm/ 
+
+copy file from linux to WIndows
+pscp.exe <LocalFilePath> <user>@<RemoteHost>:<RemoteDirectory>
+https://knowledge.broadcom.com/external/article/178573/how-to-transfer-files-between-a-windows.html
+
+
+Create inventory file
+nano test.ini
+https://help.dreamhost.com/hc/en-us/articles/115006413028-Creating-and-editing-a-file-via-SSH 
+
+$ ansible-inventory -i test.ini--list
+https://docs.ansible.com/ansible/latest/network/getting_started/first_inventory.html
