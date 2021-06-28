@@ -8,6 +8,9 @@ https://github.com/ansible/ansible/blob/devel/examples/scripts/ConfigureRemoting
 $token_path = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"
 $token_prop_name = "LocalAccountTokenFilterPolicy"
 
+Configure Ansible to user Kerberos
+https://michlstechblog.info/blog/linux-kerberos-authentification-against-windows-active-directory/
+
 https://adamtheautomator.com/ansible-windows/
 https://adamtheautomator.com/ansible-winrm/ 
 
@@ -22,3 +25,5 @@ https://help.dreamhost.com/hc/en-us/articles/115006413028-Creating-and-editing-a
 
 $ ansible-inventory -i test.ini--list
 https://docs.ansible.com/ansible/latest/network/getting_started/first_inventory.html
+
+
