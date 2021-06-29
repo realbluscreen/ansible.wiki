@@ -43,3 +43,41 @@ ansible_winrm_transport=kerberos
 Note:
 For Kerberos, the machine list should be in FQDN instead of IP.
 The domain name need to be in upper case in vars
+
+Sample krb5.conf
+
+
+[vmadmin1@azeutlans02 etc]$ sudo vi krb5.conf
+# To opt out of the system crypto-policies configuration of krb5, remove the
+# symlink at /etc/krb5.conf.d/crypto-policies which will not be recreated.
+includedir /etc/krb5.conf.d/
+
+[logging]
+    default = FILE:/var/log/krb5libs.log
+    kdc = FILE:/var/log/krb5kdc.log
+    admin_server = FILE:/var/log/kadmind.log
+
+[libdefaults]
+    dns_lookup_realm = false
+    ticket_lifetime = 24h
+    renew_lifetime = 7d
+    forwardable = true
+    rdns = false
+    pkinit_anchors = FILE:/etc/pki/tls/certs/ca-bundle.crt
+    spake_preauth_groups = edwards25519
+    default_realm = CHILD1.CONTOSO.COM
+    default_ccache_name = KEYRING:persistent:%{uid}
+
+[realms]
+CHILD1.CONTOSO.COM = {
+     kdc = AZEUTWCDC01.CHILD1.CONTOSO.COM
+     kdc = AZEUTWCDC11.CHILD1.CONTOSO.COM
+     admin_server = AZEUTWCDC01.CHILD1.CONTOSO.COM
+     default_domain = CHILD1.CONTOSO.COM
+ }
+
+[domain_realm]
+  child1.contoso.com = CHILD1.CONTOSO.COM
+# example.com = EXAMPLE.COM
+
+
