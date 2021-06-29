@@ -29,16 +29,17 @@ https://docs.ansible.com/ansible/latest/network/getting_started/first_inventory.
 
 Sample Inventory file for Kerberos Authentication
 ===============================
- $ sudo vi invent.ini
-_[win]_
-_azeutwtest5.child1.contoso.com_
+[vmadmin1@azeutlans02 etc]$ sudo vi /home/vmadmin1/invent.ini
+[win]
+azeutwtest5.child1.contoso.com
 
-_[win:vars]_
-_ansible_user=stranger@CHILD1.CONTOSO.COM_
-_ansible_password=xxxxxxxxxx_
-_ansible_connection=winrm_
-_ansible_port=5985_
-_ansible_winrm_transport=kerberos_
+[win:vars]
+ansible_user=stranger@CHILD1.CONTOSO.COM
+ansible_password=xxxxx
+ansible_connection=winrm
+ansible_port=5985
+ansible_winrm_transport=kerberos
+
 ===================================
 Note:
 For Kerberos, the machine list should be in FQDN instead of IP.
